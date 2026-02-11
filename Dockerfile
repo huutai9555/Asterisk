@@ -9,10 +9,11 @@ LABEL description="Custom Asterisk PBX Server with PostgreSQL"
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Install dependencies, Asterisk và PostgreSQL client
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     asterisk \
     asterisk-modules \
-    asterisk-pgsql \
+    asterisk-core-sounds-en-wav \
+    asterisk-core-sounds-en-gsm \
     postgresql-client \
     vim \
     nano \

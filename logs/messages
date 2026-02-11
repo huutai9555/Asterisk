@@ -1,0 +1,90 @@
+[Feb 11 11:16:43] Asterisk 18.10.0~dfsg+~cs6.10.40431411-2 built by nobody @ buildd.debian.org on a unknown running Linux on 2022-02-12 18:24:51 UTC
+[Feb 11 11:16:43] NOTICE[1] loader.c: 353 modules will be loaded.
+[Feb 11 11:16:43] ERROR[1] res_config_pgsql.c: PostgreSQL RealTime: Failed to connect database asterisk on 127.0.0.1: 
+[Feb 11 11:16:43] WARNING[1] res_config_pgsql.c: PostgreSQL RealTime: Couldn't establish connection. Check debug.
+[Feb 11 11:16:43] NOTICE[1] res_config_ldap.c: No directory user found, anonymous binding as default.
+[Feb 11 11:16:43] ERROR[1] res_config_ldap.c: No directory URL or host found.
+[Feb 11 11:16:43] ERROR[1] res_config_ldap.c: Cannot load LDAP RealTime driver.
+[Feb 11 11:16:43] WARNING[1] features_config.c: Parkinglots are no longer configurable in features.conf; parking is now handled by res_parking.conf
+[Feb 11 11:16:43] WARNING[1] features_config.c: The option 'parkext' is no longer configurable in features.conf.
+[Feb 11 11:16:43] WARNING[1] features_config.c: The option 'parkpos' is no longer configurable in features.conf.
+[Feb 11 11:16:43] WARNING[1] features_config.c: The option 'context' is no longer configurable in features.conf.
+[Feb 11 11:16:43] WARNING[1] features_config.c: The option 'parkinghints' is no longer configurable in features.conf.
+[Feb 11 11:16:43] WARNING[1] features_config.c: The option 'parkingtime' is no longer configurable in features.conf.
+[Feb 11 11:16:43] ERROR[1] config_options.c: Could not find config type for category 'pgsql' in 'cel.conf'
+[Feb 11 11:16:43] NOTICE[1] cel.c: Failed to process CEL configuration; using defaults
+[Feb 11 11:16:43] NOTICE[1] cdr.c: CDR simple logging enabled.
+[Feb 11 11:16:43] ERROR[1] file.c: Error opening directory - /usr/share/asterisk/moh: No such file or directory
+[Feb 11 11:16:43] WARNING[1] res_musiconhold.c: No music on hold classes configured, disabling music on hold.
+[Feb 11 11:16:43] NOTICE[1] res_smdi.c: No SMDI interfaces are available to listen on, not starting SMDI listener.
+[Feb 11 11:16:43] WARNING[1] res_phoneprov.c: Unable to find a valid server address or name.
+[Feb 11 11:16:43] WARNING[1] chan_sip.c: Failed to bind to 0.0.0.0:5060: Address already in use
+[Feb 11 11:16:43] ERROR[1] ari/config.c: No configured users for ARI
+[Feb 11 11:16:43] NOTICE[1] confbridge/conf_config_parser.c: Adding default_menu menu to app_confbridge
+[Feb 11 11:16:43] NOTICE[1] cdr_radius.c: Cannot load radiusclient-ng configuration file /etc/radiusclient-ng/radiusclient.conf.
+[Feb 11 11:16:43] NOTICE[1] cel_custom.c: No mappings found in cel_custom.conf. Not logging CEL to custom CSVs.
+[Feb 11 11:16:43] NOTICE[1] cel_tds.c: cel_tds has no global category, nothing to configure.
+[Feb 11 11:16:43] WARNING[1] cel_tds.c: cel_tds module had config problems; declining load
+[Feb 11 11:16:43] NOTICE[1] cel_radius.c: Cannot load radiusclient-ng configuration file /etc/radiusclient-ng/radiusclient.conf.
+[Feb 11 11:16:43] WARNING[1] app_voicemail_imap.c: maxsilence should be less than minsecs or you may get empty messages
+[Feb 11 11:16:43] ERROR[1] app_voicemail_imap.c: Couldn't find mailbox 101 in context default
+[Feb 11 11:16:43] ERROR[1] app_voicemail_imap.c: Couldn't find mailbox 102 in context default
+[Feb 11 11:16:43] ERROR[1] app_voicemail_imap.c: Couldn't find mailbox 103 in context default
+[Feb 11 11:16:43] ERROR[1] app_voicemail_imap.c: Couldn't find mailbox 100 in context default
+[Feb 11 11:16:43] ERROR[1] pbx_dundi.c: Unable to load config dundi.conf
+[Feb 11 11:16:43] WARNING[1] app_voicemail_odbc.c: maxsilence should be less than minsecs or you may get empty messages
+[Feb 11 11:16:43] WARNING[1] app_voicemail_odbc.c: Failed to obtain database object for 'asterisk'!
+[Feb 11 11:16:43] WARNING[39] app_voicemail_imap.c: Couldn't find mailbox 101 in context default
+[Feb 11 11:16:43] WARNING[1] app_voicemail_odbc.c: Failed to obtain database object for 'asterisk'!
+[Feb 11 11:16:43] WARNING[39] app_voicemail_imap.c: Couldn't find mailbox 102 in context default
+[Feb 11 11:16:43] WARNING[1] app_voicemail_odbc.c: Failed to obtain database object for 'asterisk'!
+[Feb 11 11:16:43] WARNING[1] app_voicemail_odbc.c: Failed to obtain database object for 'asterisk'!
+[Feb 11 11:16:43] WARNING[1] pbx_app.c: Already have an application 'VoiceMail'
+[Feb 11 11:16:43] WARNING[1] pbx_app.c: Already have an application 'VoiceMailMain'
+[Feb 11 11:16:43] WARNING[1] pbx_app.c: Already have an application 'VMAuthenticate'
+[Feb 11 11:16:43] WARNING[1] pbx_app.c: Already have an application 'VoiceMailPlayMsg'
+[Feb 11 11:16:43] WARNING[1] pbx_app.c: Already have an application 'VMSayName'
+[Feb 11 11:16:43] WARNING[39] app_voicemail_imap.c: Couldn't find mailbox 103 in context default
+[Feb 11 11:16:43] WARNING[39] app_voicemail_imap.c: Couldn't find mailbox 100 in context default
+[Feb 11 11:16:43] ERROR[1] pbx_functions.c: Function VM_INFO already registered.
+[Feb 11 11:16:43] WARNING[1] manager.c: Manager: Action 'VoicemailUsersList' already registered
+[Feb 11 11:16:43] WARNING[1] manager.c: Manager: Action 'VoicemailUserStatus' already registered
+[Feb 11 11:16:43] WARNING[1] manager.c: Manager: Action 'VoicemailRefresh' already registered
+[Feb 11 11:16:43] ERROR[1] app_voicemail_odbc.c: Failure registering applications, functions or tests
+[Feb 11 11:16:43] WARNING[1] res_hep_rtcp.c: res_hep is disabled; declining module load
+[Feb 11 11:16:43] WARNING[1] app_voicemail.c: maxsilence should be less than minsecs or you may get empty messages
+[Feb 11 11:16:43] WARNING[39] app_voicemail_imap.c: Couldn't find mailbox 101 in context default
+[Feb 11 11:16:43] WARNING[39] app_voicemail_imap.c: Couldn't find mailbox 102 in context default
+[Feb 11 11:16:43] WARNING[39] app_voicemail_imap.c: Couldn't find mailbox 103 in context default
+[Feb 11 11:16:43] WARNING[39] app_voicemail_imap.c: Couldn't find mailbox 100 in context default
+[Feb 11 11:16:43] ERROR[1] pbx_functions.c: Function VM_INFO already registered.
+[Feb 11 11:16:43] ERROR[1] app_voicemail.c: Failure registering applications, functions or tests
+[Feb 11 11:16:43] WARNING[1] res_hep_pjsip.c: res_hep is disabled; declining module load
+[Feb 11 11:16:43] WARNING[1] loader.c: Some non-required modules failed to load.
+[Feb 11 11:16:43] WARNING[1] loader.c: Module 'res_monitor' has been loaded but was deprecated in Asterisk version 16 and will be removed in Asterisk version 21. Its replacement is 'app_mixmonitor'.
+[Feb 11 11:16:43] WARNING[1] loader.c: Module 'chan_sip' has been loaded but was deprecated in Asterisk version 17 and will be removed in Asterisk version 21.
+[Feb 11 11:16:43] WARNING[1] loader.c: Module 'res_adsi' has been loaded but may be removed in a future release.
+[Feb 11 11:16:43] WARNING[1] loader.c: Module 'app_macro' has been loaded but was deprecated in Asterisk version 16 and will be removed in Asterisk version 21. Its replacement is 'app_stack (GoSub)'.
+[Feb 11 11:16:43] WARNING[1] loader.c: Module 'app_image' has been loaded but was deprecated in Asterisk version 16 and will be removed in Asterisk version 19.
+[Feb 11 11:16:43] WARNING[1] loader.c: Module 'app_adsiprog' has been loaded but may be removed in a future release.
+[Feb 11 11:16:43] WARNING[1] loader.c: Module 'app_getcpeid' has been loaded but may be removed in a future release.
+[Feb 11 11:16:43] WARNING[1] loader.c: Module 'app_nbscat' has been loaded but was deprecated in Asterisk version 16 and will be removed in Asterisk version 19.
+[Feb 11 11:16:43] WARNING[1] loader.c: Module 'app_ices' has been loaded but was deprecated in Asterisk version 16 and will be removed in Asterisk version 19.
+[Feb 11 11:16:43] WARNING[1] loader.c: Module 'app_url' has been loaded but was deprecated in Asterisk version 16 and will be removed in Asterisk version 19.
+[Feb 11 11:16:43] ERROR[1] loader.c: res_pjsip_transport_websocket declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: cdr_tds declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: cdr_sqlite3_custom declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: cel_sqlite3_custom declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: cdr_radius declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: cdr_csv declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: cel_tds declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: cel_radius declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: pbx_dundi declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: app_voicemail_odbc declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: res_hep_rtcp declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: app_voicemail declined to load.
+[Feb 11 11:16:43] ERROR[1] loader.c: res_hep_pjsip declined to load.
+[Feb 11 11:16:43] WARNING[9] chan_sip.c: chan_sip has no official maintainer and is deprecated.  Migration to
+[Feb 11 11:16:43] WARNING[9] chan_sip.c: chan_pjsip is recommended.  See guides at the Asterisk Wiki:
+[Feb 11 11:16:43] WARNING[9] chan_sip.c: https://wiki.asterisk.org/wiki/display/AST/Migrating+from+chan_sip+to+res_pjsip
+[Feb 11 11:16:43] WARNING[9] chan_sip.c: https://wiki.asterisk.org/wiki/display/AST/Configuring+res_pjsip
