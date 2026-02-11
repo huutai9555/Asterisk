@@ -1,0 +1,102 @@
+version: '3.8'
+
+services:
+  asterisk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: asterisk-pbx
+    hostname: asterisk
+    ports:
+      - "5060:5060/udp"      # SIP UDP
+      - "5060:5060/tcp"      # SIP TCP
+      - "5038:5038/tcp"      # AMI
+      - "10000-10099:10000-10099/udp"  # RTP
+    volumes:
+      # Config files
+      - ./configs/pjsip.conf:/etc/asterisk/pjsip.conf
+      - ./configs/extensions.conf:/etc/asterisk/extensions.conf
+      - ./configs/voicemail.conf:/etc/asterisk/voicemail.conf
+      - ./configs/queues.conf:/etc/asterisk/queues.conf
+      - ./configs/manager.conf:/etc/asterisk/manager.conf
+      - ./configs/cdr.conf:/etc/asterisk/cdr.conf
+      - ./configs/cel.conf:/etc/asterisk/cel.conf
+      - ./configs/cdr_pgsql.conf:/etc/asterisk/cdr_pgsql.conf
+      - ./configs/cel_pgsql.conf:/etc/asterisk/cel_pgsql.conf
+      - ./configs/rtp.conf:/etc/asterisk/rtp.conf
+      - ./configs/modules.conf:/etc/asterisk/modules.conf
+      - ./configs/features.conf:/etc/asterisk/features.conf
+      
+      # Data directories
+      - ./recordings:/var/spool/asterisk/monitor
+      - ./logs:/var/log/asterisk
+      - ./sounds:/var/lib/asterisk/sounds/custom
+      
+      # Voicemail storage
+      - asterisk-voicemail:/var/spool/asterisk/voicemail
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+    restart: unless-stopped
+    networks:
+      - asterisk-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "asterisk", "-rx", "core show version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # PostgreSQL for CDR & CEL
+  postgres:
+    image: postgres:16-alpine
+    container_name: asterisk-postgres
+    environment:
+      POSTGRES_DB: asterisk
+      POSTGRES_USER: asterisk
+      POSTGRES_PASSWORD: asterisk_password_change_me
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - asterisk-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asterisk"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # pgAdmin - Database management UI
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: asterisk-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin_password_change_me
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    ports:
+      - "8080:80"
+    networks:
+      - asterisk-net
+    restart: unless-stopped
+    depends_on:
+      - postgres
+
+networks:
+  asterisk-net:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  pgadmin-data:
+  asterisk-voicemail:
+      
+  
